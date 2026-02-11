@@ -49,7 +49,7 @@ sudo mv find-comments /usr/local/bin/
 ### Basic Scan
 Scan a single URL:
 ```bash
-find-comments -u https://target.com
+find-comments -u [URL]
 ```
 ### The "Clean" Scan (Recommended)
 Scan a list of URLs, ignore CSS noise, and hide duplicates:
@@ -61,18 +61,18 @@ Combine with `feroxbuster` or `ffuf` to find comments in hidden directories or b
 
 **Using Katana:**                                                                                                                                                        
 ```bash
-katana -u https://target.com -d 3 -silent | find-comments -unique -no-css -o target.html
+katana -u [URL] -d 3 -silent | find-comments -unique -no-css -o target.html
 ```
 **Using Feroxbuster:**
 ```bash
 # Find hidden directories and immediately scan them for comments
-feroxbuster -u https://target.com --silent --json \
+feroxbuster -u [URL] --silent --json \
   | jq -r '.url' \
   | find-comments -unique
 ```
 **Using FFUF:**
 ```bash
-ffuf -u https://target.com/FUZZ -w common.txt -s -json -mc 200,301 \
+ffuf -u https://myurl123.com/FUZZ -w common.txt -s -json -mc 200,301 \
   | jq -r '.results[].url' \
   | find-comments -unique
 ```
