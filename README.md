@@ -58,6 +58,11 @@ cat urls.txt | find-comments -unique -no-css
 ```
 ### ⚡ Active Recon Pipeline (Fuzzing)
 Combine with `feroxbuster` or `ffuf` to find comments in hidden directories or backup files.
+
+**Using Katana:**                                                                                                                                                        
+```bash
+katana -u https://target.com -d 3 -silent | find-comments -unique -no-css -o target.html
+```
 **Using Feroxbuster:**
 ```bash
 # Find hidden directories and immediately scan them for comments
