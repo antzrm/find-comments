@@ -1,0 +1,14 @@
+# Binaries
+find-comments
+find-comments.exe
+find-comments-test
+
+# OS Junk
+.DS_Store
+Thumbs.db
+
+# Go Build Artifacts
+/dist/
+*.out
+*.test
+*.log
